@@ -1,0 +1,76 @@
+{
+  "name": "agy-usage-leaderboard",
+  "displayName": "Antigravity Telemetry",
+  "description": "Antigravity Telemetry 多视图模型使用量与额度遥测控制台（Linear/Vercel 极简美学）：Overview 三大联动图表 + Quota & Billing 额度预测与预警 + Model Leaderboard 领奖台排行。",
+  "version": "4.5.0",
+  "publisher": "antigravity-telemetry",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "icon": "assets/logo.svg",
+  "main": "./out/extension.cjs",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:antigravityTelemetry.openConsole",
+    "onView:antigravityTelemetry.sidebarView"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "antigravity-telemetry-core",
+          "title": "Antigravity Telemetry",
+          "icon": "assets/radar-chip.svg"
+        }
+      ]
+    },
+    "views": {
+      "antigravity-telemetry-core": [
+        {
+          "type": "webview",
+          "id": "antigravityTelemetry.sidebarView",
+          "name": "Telemetry Overview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "antigravityTelemetry.openConsole",
+        "title": "Antigravity: Open Model Telemetry",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "antigravityTelemetry.simulateRequest",
+        "title": "Antigravity: Simulate Model Request"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "antigravityTelemetry.openConsole",
+        "key": "ctrl+alt+t",
+        "mac": "cmd+alt+t"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/build_all.mjs",
+    "typecheck": "tsc --noEmit",
+    "package:vsix": "npm run build && vsce package"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "echarts": "^5.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}

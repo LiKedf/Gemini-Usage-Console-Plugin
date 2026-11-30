@@ -1,0 +1,13 @@
+{
+  "name": "agy-usage-leaderboard",
+  "displayName": "Antigravity Telemetry",
+  "version": "4.5.0",
+  "description": "多视图模型与额度遥测控制台（Linear / Vercel 极简美学）：Overview 三大联动 ECharts 图表 + Quota & Billing 智能消耗预测与预警 + Model Leaderboard 冠亚季军领奖台排行。",
+  "logo": "assets/logo.svg",
+  "author": "Antigravity Telemetry",
+  "suggestedPrompts": [
+    "打开 Antigravity Telemetry 模型遥测控制台",
+    "/quota-status 查看当前周限额与 5 小时配额剩余",
+    "/model-leaderboard 查看模型使用排行榜并导出 CSV"
+  ]
+}
